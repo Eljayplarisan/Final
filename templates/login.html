@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Login | L-Aircon</title>
+  
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  
+  <style>
+    /* ===== BODY ===== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)),
+                  url("{{ url_for('static', filename='background_1.jpg') }}") center/cover no-repeat;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #eee;
+    }
+
+    /* ===== LOGIN BOX ===== */
+    .login-container {
+      background-color: #1a1a1a;
+      padding: 40px 35px;
+      border-radius: 15px;
+      width: 350px;
+      text-align: center;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.6);
+      border: 1px solid #00ffe7;
+      animation: fadeIn 1s ease;
+    }
+
+    .login-container img {
+      width: 70px;
+      margin-bottom: 15px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .login-container img:hover { transform: scale(1.05); }
+
+    .login-container h2 {
+      color: #00ffe7;
+      margin-bottom: 10px;
+      font-size: 28px;
+      font-weight: 700;
+    }
+
+    .login-container h3 {
+      color: #ddd;
+      margin-bottom: 25px;
+      font-size: 20px;
+    }
+
+    label {
+      display: block;
+      color: #00ffe7;
+      font-weight: 500;
+      margin-top: 12px;
+      font-size: 14px;
+    }
+
+    input[type="text"], input[type="password"] {
+      width: 100%;
+      padding: 10px;
+      margin-top: 6px;
+      border-radius: 8px;
+      border: 1px solid #00ffe7;
+      background-color: #111;
+      color: #eee;
+      font-size: 14px;
+      outline: none;
+      transition: all 0.3s ease;
+    }
+
+    input[type="text"]:focus, input[type="password"]:focus {
+      border-color: #f2a900;
+      box-shadow: 0 0 8px rgba(242,169,0,0.6);
+    }
+
+    .login-btn {
+      width: 100%;
+      padding: 12px;
+      margin-top: 20px;
+      background-color: #00ffe7;
+      color: #111;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .login-btn:hover {
+      background-color: #f2a900;
+      color: #111;
+      transform: scale(1.03);
+      box-shadow: 0 0 15px rgba(242,169,0,0.7);
+    }
+
+    .login-container p {
+      font-size: 14px;
+      color: #aaa;
+      margin-top: 15px;
+    }
+
+    .login-container a {
+      color: #00ffe7;
+      font-weight: 500;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .login-container a:hover {
+      color: #f2a900;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 480px) {
+      .login-container { width: 90%; padding: 30px; }
+    }
+  </style>
+</head>
+
+<body>
+  <div class="login-container">
+    <img src="{{ url_for('static', filename='background_1.jpg') }}" alt="L-Aircon Logo">
+    <h2>L-Aircon</h2>
+    <h3>Login</h3>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul style="list-style:none; padding:0; margin-bottom:10px;">
+          {% for category, message in messages %}
+            <li style="color: {% if category == 'danger' %}red{% elif category == 'success' %}green{% else %}orange{% endif %};">
+              {{ message }}
+            </li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+
+    <form method="POST">
+      <label for="username">Username</label>
+      <input type="text" id="username" name="username" required>
+
+      <label for="password">Password</label>
+      <input type="password" id="password" name="password" required>
+
+      <button type="submit" class="login-btn">Login</button>
+    </form>
+
+    <p>
+      Don't have an account? <a href="{{ url_for('register') }}">Sign up</a><br>
+      <a href="#">Forgot password?</a>
+    </p>
+  </div>
+</body>
+</html>

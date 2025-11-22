@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ product[1] }} | Watch Out</title>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Poppins', sans-serif; }
+    body { background-color: #faf7f7; color: #333; overflow-x: hidden; }
+
+    .header { display: flex; justify-content: space-between; align-items: center; background-color: white; border-radius: 20px; padding: 10px 40px; margin: 15px auto; width: 90%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
+    .header img { width: 100px; border-radius: 35px; }
+    .nav-links { display: flex; align-items: center; gap: 15px; }
+    .nav-links a { font-size: 18px; font-weight: 500; text-decoration: none; color: #000; padding: 10px 15px; border-radius: 10px; transition: all 0.3s ease; }
+    .nav-links a:hover { background-color: #f2a900; color: white; }
+
+    .product-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; padding: 50px 10%; }
+    .product-image img { width: 430px; height: 430px; object-fit: cover; border-radius: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.2); }
+    .product-info { width: 430px; background: white; padding: 40px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); position: relative; }
+
+    .floating-cart {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      width: 50px;
+      height: 50px;
+      background-color: #001c57;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 10;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+      text-decoration: none;
+    }
+    .floating-cart .cart-count {
+      position: absolute;
+      top: -6px;
+      right: -6px;
+      background: #f2a900;
+      width: 18px;
+      height: 18px;
+      font-size: 0.75rem;
+      border-radius: 50%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #001c57;
+      font-weight: bold;
+    }
+
+    .product-info h2 { color: #001c57; font-size: 1rem; margin-bottom: 10px; text-transform: uppercase; }
+    .product-info h1 { font-size: 2rem; font-weight: 700; margin-bottom: 15px; }
+    .price { margin-bottom: 20px; font-size: 1.3rem; }
+    .new-price { color: #001c57; font-weight: bold; font-size: 1.4rem; }
+    .rating { color: #f2a900; font-size: 1.1rem; margin-bottom: 10px; }
+    .reviews { font-size: 0.95rem; color: #666; margin-left: 5px; }
+    .quantity { display: flex; align-items: center; gap: 10px; margin: 20px 0; }
+    .quantity button { padding: 5px 10px; border: 1px solid #ccc; background-color: white; cursor: pointer; font-size: 1rem; border-radius: 5px; }
+    .quantity input { width: 50px; text-align: center; border: 1px solid #ccc; border-radius: 5px; height: 30px; }
+    .btn { width: 100%; padding: 15px; border: none; border-radius: 10px; font-weight: bold; cursor: pointer; transition: 0.3s; margin-bottom: 10px; text-align: center; display: inline-block; text-decoration: none; }
+    .btn-cart { background: white; color: #001c57; border: 2px solid #001c57; position: relative; overflow: hidden; }
+    .btn-cart:hover { background: #f2a900; color: white; border: 2px solid #f2a900; }
+    .btn-buy { background: #001c57; color: white; }
+    .btn-buy:hover { background: #334e8a; }
+
+    .flying-cart {
+      position: fixed;
+      font-size: 1.5rem;
+      color: white;
+      background-color: #001c57;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      pointer-events: none;
+      z-index: 999;
+      transition: transform 0.8s cubic-bezier(0.65, -0.1, 0.35, 1.2);
+    }
+
+    footer { text-align: center; padding: 20px 0; background: #001c57; color: white; margin-top: 30px; }
+
+    @media (max-width: 768px) {
+      .product-container { flex-direction: column; align-items: center; }
+      .product-info { width: 90%; }
+      .product-image img { width: 90%; height: auto; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav class="header">
+    <img src="{{ url_for('static', filename='watchoutlogo.jpg') }}" alt="Watch Out Logo" />
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}">About Us</a>
+      <a href="{{ url_for('contact') }}">Contact Us</a>
+      <a href="{{ url_for('buy') }}">Buy Watch</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <section class="product-container">
+    <div class="product-image">
+      <img src="{{ url_for('static', filename='images/' ~ product[3]) }}" alt="{{ product[1] }}" id="productImg"/>
+    </div>
+
+    <div class="product-info">
+      <a href="{{ url_for('cart') }}" class="floating-cart">
+        <i class="fas fa-shopping-cart"></i>
+        <div class="cart-count" id="cartCount">0</div>
+      </a>
+
+      <h2>WATCH OUT</h2>
+      <h1>{{ product[1] }}</h1>
+      <div class="price">
+        <span class="new-price">₱{{ "{:,.2f}".format(product[2]|float) }} PHP</span>
+      </div>
+      <p>Shipping calculated at checkout.</p>
+      <div class="rating">
+        ★★★★★ <span class="reviews">249 reviews</span>
+      </div>
+
+      {% if product[5]|int > 0 %}
+      <div class="quantity">
+        <label>Quantity:</label>
+        <button type="button" onclick="decreaseQty()">-</button>
+        <input type="text" id="qty" value="1" />
+        <button type="button" onclick="increaseQty()">+</button>
+      </div>
+
+      <a href="javascript:void(0);" class="btn btn-cart" id="addToCartBtn">Add to Cart</a>
+      <a href="javascript:void(0);" class="btn btn-buy" id="buyNowBtn">Buy Now</a>
+      {% else %}
+      <button class="btn btn-cart" disabled>Out of Stock</button>
+      {% endif %}
+    </div>
+  </section>
+
+  <footer>
+    &copy; 2025 <span>Watch Out</span> | All Rights Reserved
+  </footer>
+
+  <script>
+    // Cart initialization
+    let cartItems = JSON.parse(localStorage.getItem('cartItems')) || [];
+    const cartCountElem = document.getElementById('cartCount');
+
+    function updateCartCount() {
+      let count = cartItems.reduce((sum, item) => sum + item.quantity, 0);
+      cartCountElem.textContent = count;
+    }
+    updateCartCount();
+
+    function increaseQty() { 
+      let qty = document.getElementById('qty'); 
+      qty.value = parseInt(qty.value) + 1; 
+    }
+    function decreaseQty() { 
+      let qty = document.getElementById('qty'); 
+      if(parseInt(qty.value) > 1) qty.value = parseInt(qty.value) - 1; 
+    }
+
+    // Add to Cart button
+    const addToCartBtn = document.getElementById('addToCartBtn');
+    const cartIcon = document.querySelector('.floating-cart');
+
+    addToCartBtn.addEventListener('click', () => {
+      const qty = parseInt(document.getElementById('qty').value);
+      const productObj = {
+        id: "{{ product[0] }}",
+        name: "{{ product[1] }}",
+        price: parseFloat("{{ product[2] }}"),
+        image: "{{ url_for('static', filename='images/' ~ product[3]) }}",
+        quantity: qty
+      };
+
+      const existingIndex = cartItems.findIndex(item => item.id === productObj.id);
+      if(existingIndex !== -1) { cartItems[existingIndex].quantity += qty; }
+      else { cartItems.push(productObj); }
+
+      localStorage.setItem('cartItems', JSON.stringify(cartItems));
+      updateCartCount();
+
+      // Flying cart animation
+      const flyingCart = document.createElement('i');
+      flyingCart.classList.add('fas','fa-shopping-cart','flying-cart');
+      document.body.appendChild(flyingCart);
+
+      const btnRect = addToCartBtn.getBoundingClientRect();
+      flyingCart.style.left = btnRect.left + btnRect.width/2 - 20 + 'px';
+      flyingCart.style.top = btnRect.top + btnRect.height/2 - 20 + 'px';
+
+      const cartRect = cartIcon.getBoundingClientRect();
+      setTimeout(() => {
+        flyingCart.style.transform = `translate(${cartRect.left - (btnRect.left+btnRect.width/2-20)}px, ${cartRect.top - (btnRect.top+btnRect.height/2-20)}px) scale(0.5)`;
+        flyingCart.style.opacity = '0.5';
+      },10);
+      setTimeout(()=>{ flyingCart.remove(); },800);
+    });
+
+    // Buy Now button (only this product)
+    const buyNowBtn = document.getElementById('buyNowBtn');
+    buyNowBtn.addEventListener('click', () => {
+      const qty = parseInt(document.getElementById('qty').value);
+      const productObj = {
+        id: "{{ product[0] }}",
+        name: "{{ product[1] }}",
+        price: parseFloat("{{ product[2] }}"),
+        image: "{{ url_for('static', filename='images/' ~ product[3]) }}",
+        quantity: qty
+      };
+
+      // Store only this product for immediate checkout
+      localStorage.setItem('buyNowItem', JSON.stringify([productObj]));
+
+      // Redirect to payment page
+      window.location.href = "{{ url_for('payment') }}";
+    });
+  </script>
+
+</body>
+</html>

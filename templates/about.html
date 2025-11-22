@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us | L-Aircon</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <style>
+    /* ===== BODY ===== */
+    body {
+      margin: 0;
+      font-family: 'Poppins', sans-serif;
+      background-color: #111;
+      color: #eee;
+      line-height: 1.5;
+    }
+
+    /* ===== HEADER ===== */
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 15px 40px;
+      background-color: #1a1a1a;
+      border-bottom: 2px solid #00ffe7;
+    }
+
+    .header img {
+      width: 100px;
+      border-radius: 50%;
+      transition: transform 0.3s ease;
+    }
+
+    .header img:hover { transform: scale(1.05); }
+
+    .nav-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: #eee;
+      font-weight: 500;
+      padding: 6px 12px;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      background-color: #00ffe7;
+      color: #111;
+    }
+
+    /* ===== CONTENT ===== */
+    .content {
+      max-width: 900px;
+      margin: 80px auto;
+      padding: 50px 30px;
+      text-align: center;
+      background-color: #1a1a1a;
+      border-radius: 15px;
+      border: 1px solid #00ffe7;
+    }
+
+    .content h1 {
+      font-size: 2.5rem;
+      color: #00ffe7;
+      margin-bottom: 20px;
+      font-weight: 700;
+    }
+
+    .content p {
+      font-size: 1rem;
+      line-height: 1.6;
+      color: #ddd;
+      margin-bottom: 15px;
+    }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background-color: #1a1a1a;
+      text-align: center;
+      padding: 25px;
+      color: #aaa;
+      font-size: 0.9rem;
+      border-top: 1px solid #00ffe7;
+      margin-top: 50px;
+    }
+
+    footer span { color: #00ffe7; font-weight: bold; }
+  </style>
+</head>
+<body>
+
+  <!-- ===== HEADER ===== -->
+  <nav class="header">
+    <img src="{{ url_for('static', filename='background_1.jpg') }}" alt="L-Aircon Logo">
+    <div class="nav-links">
+      <a href="{{ url_for('home') }}">Home</a>
+      <a href="{{ url_for('about') }}" class="active">About Us</a>
+      <a href="{{ url_for('contact') }}">Contact Us</a>
+      <a href="{{ url_for('buy') }}">Buy L-Aircon</a>
+      {% if session.get('user_id') %}
+        <a href="{{ url_for('logout') }}">Logout</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">Login</a>
+      {% endif %}
+    </div>
+  </nav>
+
+  <!-- ===== ABOUT US CONTENT ===== -->
+  <div class="content">
+    <h1>About L-Aircon</h1>
+    <p>At <strong>L-Aircon</strong>, we provide high-quality air conditioners for every space.  
+    Our goal is to deliver comfort, reliability, and excellent service through a clean and user-friendly platform.</p>
+    <p>We combine modern design, energy efficiency, and seamless customer experience to make your aircon shopping simple and enjoyable.</p>
+  </div>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    &copy; 2025 <span>L-Aircon</span> | All Rights Reserved
+  </footer>
+
+</body>
+</html>
